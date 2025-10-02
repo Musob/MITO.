@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mito - Kundalik Jadval</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo" id="logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">Mito</div>
+      </div>
+      <button class="toggle-btn" id="toggleSidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 18H21V16H3V18ZM3 13H21V11H3V13ZM3 6V8H21V6H3Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <i>📊</i>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="employees">
+        <i>👥</i>
+        <span class="nav-text">Xodimlar</span>
+      </a>
+      <a href="#" class="nav-item" data-section="add-employee">
+        <i>➕</i>
+        <span class="nav-text">Xodim qo'shish</span>
+      </a>
+      <a href="#" class="nav-item" data-section="departments">
+        <i>🏢</i>
+        <span class="nav-text">Bo'limlar</span>
+      </a>
+      <a href="#" class="nav-item" data-section="reports">
+        <i>📈</i>
+        <span class="nav-text">Hisobotlar</span>
+      </a>
+      <a href="#" class="nav-item" data-section="settings">
+        <i>⚙️</i>
+        <span class="nav-text">Sozlamalar</span>
+      </a>
+    </nav>
+    
+    <!-- Sidebar toggle bottom button -->
+    <div class="sidebar-toggle-bottom">
+      <button class="toggle-bottom-btn" id="toggleBottomSidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 18H21V16H3V18ZM3 13H21V11H3V13ZM3 6V8H21V6H3Z" fill="currentColor"/>
+        </svg>
+        <span class="toggle-text">Yopish</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-header">
+      <h1>Kundalik Jadval</h1>
+      <p>Xodimlar ro'yxati va ularning bo'limlari</p>
+    </div>
+    
+    <div class="content-body">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <div class="welcome-section">
+          <div class="welcome-logo">M</div>
+          <h1 class="welcome-title">Mito Kompaniyasiga Xush Kelibsiz!</h1>
+          <p class="welcome-subtitle">Bu yerda siz xodimlarni boshqarish, ularning ma'lumotlarini kuzatish va tahlil qilish imkoniyatiga ega bo'lasiz.</p>
+        </div>
+        
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">Jami xodimlar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="todayCount">0</div>
+            <div class="stat-label">Bugun qo'shilgan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="departmentCount">0</div>
+            <div class="stat-label">Bo'limlar soni</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4.8</div>
+            <div class="stat-label">O'rtacha baho</div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">So'nggi qo'shilgan xodimlar</div>
+          <div class="card-body">
+            <table id="recentTable">
+              <thead>
+                <tr>
+                  <th>Ism</th>
+                  <th>Yosh</th>
+                  <th>Bo'lim</th>
+                  <th>Sana</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Employees Section -->
+      <section id="employees" class="content-section">
+        <div class="card">
+          <div class="card-header">Xodimlarni qidirish</div>
+          <div class="card-body">
+            <div class="search-section">
+              <div class="form-group search-input">
+                <label for="searchInput">Ism yoki familiya bo'yicha qidirish</label>
+                <input type="text" id="searchInput" placeholder="Ism yoki familiya kiriting">
+              </div>
+              
+              <div class="search-filters">
+                <div class="form-group filter-group">
+                  <label for="departmentFilter">Bo'lim bo'yicha filtrlash</label>
+                  <select id="departmentFilter">
+                    <option value="">Barcha bo'limlar</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="IT">IT</option>
+                    <option value="Moliya">Moliya</option>
+                    <option value="HR">HR</option>
+                    <option value="Ishlab chiqarish">Ishlab chiqarish</option>
+                    <option value="Logistika">Logistika</option>
+                    <option value="Sotuv">Sotuv</option>
+                    <option value="Boshqaruv">Boshqaruv</option>
+                  </select>
+                </div>
+                
+                <div class="form-group filter-group">
+                  <label for="dateFilter">Sana bo'yicha filtrlash</label>
+                  <select id="dateFilter">
+                    <option value="">Barcha sanalar</option>
+                    <option value="today">Bugun</option>
+                    <option value="week">So'nggi hafta</option>
+                    <option value="month">So'nggi oy</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="buttons">
+              <button class="btn-primary" onclick="searchTable()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                </svg>
+                Qidirish
+              </button>
+              <button class="btn-secondary" onclick="clearSearch()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+                </svg>
+                Tozalash
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">Xodimlar ro'yxati</div>
+          <div class="card-body">
+            <table id="myTable">
+              <thead>
+                <tr>
+                  <th>Ism</th>
+                  <th>Bo'lim</th>
+                  <th>Rasm</th>
+                  <th>Sana</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Add Employee Section -->
+      <section id="add-employee" class="content-section">
+        <div class="card">
+          <div class="card-header">Yangi xodim qo'shish</div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Ism Familiya *</label>
+                <input type="text" id="name" placeholder="Ism va familiya" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="age">Yosh *</label>
+                <input type="number" id="age" placeholder="Yosh" min="1" max="120" required>
+              </div>
+              
+              <div class="form-group">
+                <label for="department">Bo'lim *</label>
+                <select id="department" required>
+                  <option value="">Bo'limni tanlang</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="IT">IT</option>
+                  <option value="Moliya">Moliya</option>
+                  <option value="HR">HR</option>
+                  <option value="Ishlab chiqarish">Ishlab chiqarish</option>
+                  <option value="Logistika">Logistika</option>
+                  <option value="Sotuv">Sotuv</option>
+                  <option value="Boshqaruv">Boshqaruv</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="passport">Passport seriya raqami</label>
+                <input type="text" id="passport" placeholder="AA 1234567">
+              </div>
+              
+              <div class="form-group">
+                <label for="inn">INN</label>
+                <input type="text" id="inn" placeholder="123456789">
+              </div>
+              
+              <div class="form-group">
+                <label for="phone">Telefon raqami</label>
+                <input type="tel" id="phone" placeholder="+998 90 123 45 67">
+              </div>
+              
+              <div class="form-group">
+                <label for="inps">INPS</label>
+                <input type="text" id="inps" placeholder="INPS raqami">
+              </div>
+              
+              <div class="form-group">
+                <label for="region">Viloyat</label>
+                <select id="region">
+                  <option value="">Viloyatni tanlang</option>
+                  <option value="Toshkent">Toshkent</option>
+                  <option value="Andijon">Andijon</option>
+                  <option value="Buxoro">Buxoro</option>
+                  <option value="Farg'ona">Farg'ona</option>
+                  <option value="Jizzax">Jizzax</option>
+                  <option value="Xorazm">Xorazm</option>
+                  <option value="Namangan">Namangan</option>
+                  <option value="Navoiy">Navoiy</option>
+                  <option value="Qashqadaryo">Qashqadaryo</option>
+                  <option value="Samarqand">Samarqand</option>
+                  <option value="Sirdaryo">Sirdaryo</option>
+                  <option value="Surxondaryo">Surxondaryo</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="district">Tuman</label>
+                <input type="text" id="district" placeholder="Tuman nomi">
+              </div>
+              
+              <div class="form-group">
+                <label for="nationality">Millati</label>
+                <input type="text" id="nationality" placeholder="Millati">
+              </div>
+              
+              <div class="form-group">
+                <label for="birthDate">Tug'ilgan sanasi</label>
+                <input type="date" id="birthDate">
+              </div>
+              
+              <div class="form-group">
+                <label for="image">Rasm (ixtiyoriy)</label>
+                <div class="file-input-wrapper">
+                  <div class="file-input-button">
+                    <span id="fileName">Rasm tanlash</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11 15H13V9H16L12 4L8 9H11V15Z" fill="currentColor"/>
+                      <path d="M20 18H4V11H2V18C2 19.103 2.897 20 4 20H20C21.103 20 22 19.103 22 18V11H20V18Z" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <input type="file" id="image" accept="image/*">
+                </div>
+              </div>
+            </div>
+            
+            <div class="buttons">
+              <button id="addButton" class="btn-primary" onclick="addRow()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 13H13V19H11V13H5V11H11V5H13V11H19V13Z" fill="currentColor"/>
+                </svg>
+                Qo'shish
+              </button>
+              <button id="updateButton" class="btn-primary hidden" onclick="updateRow()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 17.46V20.5C3 20.78 3.22 21 3.5 21H6.54C6.67 21 6.8 20.95 6.89 20.85L17.81 9.94L14.06 6.19L3.15 17.1C3.05 17.2 3 17.32 3 17.46ZM20.71 7.04C21.1 6.65 21.1 6.02 20.71 5.63L18.37 3.29C17.98 2.9 17.35 2.9 16.96 3.29L15.13 5.12L18.88 8.87L20.71 7.04Z" fill="currentColor"/>
+                </svg>
+                Saqlash
+              </button>
+              <button id="cancelButton" class="btn-secondary hidden" onclick="cancelEdit()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+                </svg>
+                Bekor qilish
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Other sections can be added here -->
+      <section id="departments" class="content-section">
+        <div class="card">
+          <div class="card-header">Bo'limlar</div>
+          <div class="card-body">
+            <p>Bo'limlar boshqaruvi bu yerda joylashadi.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="reports" class="content-section">
+        <div class="card">
+          <div class="card-header">Hisobotlar</div>
+          <div class="card-body">
+            <p>Hisobotlar va statistik ma'lumotlar bu yerda joylashadi.</p>
+          </div>
+        </div>
+      </section>
+      
+      <section id="settings" class="content-section">
+        <div class="card">
+          <div class="card-header">Sozlamalar</div>
+          <div class="card-body">
+            <p>Tizim sozlamalari bu yerda joylashadi.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal oynasi tahrirlash uchun -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Xodim ma'lumotlarini tahrirlash</h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editName">Ism Familiya *</label>
+            <input type="text" id="editName" placeholder="Ism va familiya" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="editAge">Yosh *</label>
+            <input type="number" id="editAge" placeholder="Yosh" min="1" max="120" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="editDepartment">Bo'lim *</label>
+            <select id="editDepartment" required>
+              <option value="">Bo'limni tanlang</option>
+              <option value="Marketing">Marketing</option>
+              <option value="IT">IT</option>
+              <option value="Moliya">Moliya</option>
+              <option value="HR">HR</option>
+              <option value="Ishlab chiqarish">Ishlab chiqarish</option>
+              <option value="Logistika">Logistika</option>
+              <option value="Sotuv">Sotuv</option>
+              <option value="Boshqaruv">Boshqaruv</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="editPassport">Passport seriya raqami</label>
+            <input type="text" id="editPassport" placeholder="AA 1234567">
+          </div>
+          
+          <div class="form-group">
+            <label for="editInn">INN</label>
+            <input type="text" id="editInn" placeholder="123456789">
+          </div>
+          
+          <div class="form-group">
+            <label for="editPhone">Telefon raqami</label>
+            <input type="tel" id="editPhone" placeholder="+998 90 123 45 67">
+          </div>
+          
+          <div class="form-group">
+            <label for="editInps">INPS</label>
+            <input type="text" id="editInps" placeholder="INPS raqami">
+          </div>
+          
+          <div class="form-group">
+            <label for="editRegion">Viloyat</label>
+            <select id="editRegion">
+              <option value="">Viloyatni tanlang</option>
+              <option value="Toshkent">Toshkent</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Farg'ona">Farg'ona</option>
+              <option value="Jizzax">Jizzax</option>
+              <option value="Xorazm">Xorazm</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Navoiy">Navoiy</option>
+              <option value="Qashqadaryo">Qashqadaryo</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Sirdaryo">Sirdaryo</option>
+              <option value="Surxondaryo">Surxondaryo</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="editDistrict">Tuman</label>
+            <input type="text" id="editDistrict" placeholder="Tuman nomi">
+          </div>
+          
+          <div class="form-group">
+            <label for="editNationality">Millati</label>
+            <input type="text" id="editNationality" placeholder="Millati">
+          </div>
+          
+          <div class="form-group">
+            <label for="editBirthDate">Tug'ilgan sanasi</label>
+            <input type="date" id="editBirthDate">
+          </div>
+          
+          <div class="form-group">
+            <label for="editImage">Rasm (ixtiyoriy)</label>
+            <div class="file-input-wrapper">
+              <div class="file-input-button">
+                <span id="editFileName">Rasm tanlash</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11 15H13V9H16L12 4L8 9H11V15Z" fill="currentColor"/>
+                  <path d="M20 18H4V11H2V18C2 19.103 2.897 20 4 20H20C21.103 20 22 19.103 22 18V11H20V18Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <input type="file" id="editImage" accept="image/*">
+            </div>
+          </div>
+        </div>
+        
+        <div id="editImagePreview" class="image-preview-container" style="margin-top: 15px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal()">Bekor qilish</button>
+        <button class="btn-primary" onclick="saveEditedRow()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal oynasi ko'rish uchun -->
+  <div id="viewModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Xodim ma'lumotlari</h2>
+        <button class="modal-close" onclick="closeViewModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="employee-details">
+          <div class="detail-row">
+            <div class="detail-image">
+              <img id="viewImage" src="" alt="Xodim rasmi" class="employee-photo">
+            </div>
+            <div class="detail-info">
+              <div class="detail-group">
+                <h3>Asosiy ma'lumotlar</h3>
+                <div class="detail-item">
+                  <span class="detail-label">Ism Familiya:</span>
+                  <span class="detail-value" id="viewName"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Yosh:</span>
+                  <span class="detail-value" id="viewAge"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Bo'lim:</span>
+                  <span class="detail-value" id="viewDepartment"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Tug'ilgan sanasi:</span>
+                  <span class="detail-value" id="viewBirthDate"></span>
+                </div>
+              </div>
+              
+              <div class="detail-group">
+                <h3>Shaxsni tasdiqlovchi hujjatlar</h3>
+                <div class="detail-item">
+                  <span class="detail-label">Passport:</span>
+                  <span class="detail-value" id="viewPassport"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">INN:</span>
+                  <span class="detail-value" id="viewInn"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">INPS:</span>
+                  <span class="detail-value" id="viewInps"></span>
+                </div>
+              </div>
+              
+              <div class="detail-group">
+                <h3>Aloqa ma'lumotlari</h3>
+                <div class="detail-item">
+                  <span class="detail-label">Telefon:</span>
+                  <span class="detail-value" id="viewPhone"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Viloyat:</span>
+                  <span class="detail-value" id="viewRegion"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Tuman:</span>
+                  <span class="detail-value" id="viewDistrict"></span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Millati:</span>
+                  <span class="detail-value" id="viewNationality"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="closeViewModal()">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
